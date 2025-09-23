@@ -19,7 +19,7 @@ export default function AdminPage() {
     fetchWinners();
   }, []);
 
-  
+
   const fetchGiveaways = async () => {
     const response = await fetch('/api/giveaways');
     const data = await response.json();
@@ -62,7 +62,7 @@ export default function AdminPage() {
       const result = await response.json();
       alert(`Winner picked! Anonymous code: ${result.winnerCode}`);
       fetchGiveaways();
-      fetchWinners(); 
+      fetchWinners();
     }
   };
 

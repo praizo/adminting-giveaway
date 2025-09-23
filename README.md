@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Adminting — Anonymous Giveaway App
 
-## Getting Started
+A small full-stack demo built for the coding challenge. The app allows an admin to create giveaways, users to enter anonymously, and a random winner to be picked by admin.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## How to run locally
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. Clone Repo
+   git clone https://github.com/<your-username>/adminting-anonymous-giveaway.git
+   cd adminting-anonymous-giveaway
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+2.  Install dependencies
+    npm install
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3.  Run database migrations
+    npm run db:migrate
 
-## Learn More
+4.  Start development server
+    npm run dev
 
-To learn more about Next.js, take a look at the following resources:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Architectural decisions
+Framework: Used Next.js (App Router) with API routes so that both frontend and backend logic live in the same project. This simplified deployment and review, and leveraged my existing knowledge of React.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Language: Adopted TypeScript for type safety and maintainability.
 
-## Deploy on Vercel
+Database: Chose SQLite for persistence because it’s lightweight, file-based, and requires no additional setup. The decision also built on my familiarity with relational databases like MySQL.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Missing items (if more time were available)
+- Better UI
+- Authentication/authorization for admin routes.
+- More robust validation and Error handling
+- CI/CD setup and deployment notes ( Vercel) Already deployed to vercel but vercel doesn't support mysqlite.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Time spent (honesty helps)
+9 hrs
