@@ -84,7 +84,7 @@ export default function AdminPage() {
       </div>
 
       <div className='flex flex-col bg-[#F9F9FA]  w-full lg:h-screen overflow-auto py-10'>
-        <div className="px-16 space-y-6">
+        <div className="px-8 space-y-6">
           <h1 className="text-3xl font-bold mb-8">Admin Dashboard</h1>
 
           <button
@@ -142,15 +142,18 @@ export default function AdminPage() {
                       <th className="px-4 py-2 text-left">Title</th>
                       <th className="px-4 py-2 text-left">Description</th>
                       <th className="px-4 py-2 text-left">Ends At</th>
+                      <th className="px-4 py-2 text-left word-wrap">Participant Count</th>
                       <th className="px-4 py-2">Action</th>
                     </tr>
                   </thead>
                   <tbody className='divide-y divide-gray-200'>
-                    {giveaways.filter(g => g.isActive).map(giveaway => (
+                    {giveaways?.filter(g => g.isActive).map(giveaway => (
                       <tr key={giveaway.id} className="cursor-pointer hover:bg-gray-50">
                         <td className="px-4 py-2">{giveaway.title}</td>
                         <td className="px-4 py-2">{giveaway.description}</td>
                         <td className="px-4 py-2">{new Date(giveaway.endsAt).toLocaleString()}</td>
+                        <td>{giveaway.participantCount}</td>
+
                         <td className="px-4 py-2">
                           <button
                             onClick={() => pickWinner(giveaway.id)}
@@ -186,14 +189,14 @@ export default function AdminPage() {
                     </tr>
                   </thead>
                   <tbody className='divide-y divide-gray-200'>
-                    {giveaways.filter(g => !g.isActive).map(giveaway => (
+                    {giveaways?.filter(g => !g.isActive).map(giveaway => (
                       <tr key={giveaway.id} className="cursor-pointer hover:bg-gray-50">
                         <td className="px-4 py-2">{giveaway.title}</td>
                         <td className="px-4 py-2">{giveaway.description}</td>
                         <td className="px-4 py-2">{new Date(giveaway.endsAt).toLocaleString()}</td>
                       </tr>
                     ))}
-                    {giveaways.filter(g => !g.isActive).length === 0 && (
+                    {giveaways?.filter(g => !g.isActive).length === 0 && (
                       <tr>
                         <td colSpan={3} className="px-4 py-2 text-gray-500 text-center">
                           No past giveaways
@@ -218,14 +221,14 @@ export default function AdminPage() {
                     </tr>
                   </thead>
                   <tbody className='divide-y divide-gray-200'>
-                    {winners.map(winner => (
+                    {winners?.map(winner => (
                       <tr key={winner.id} className="cursor-pointer hover:bg-gray-50">
                         <td className="px-4 py-2">{winner.giveawayTitle}</td>
                         <td className="px-4 py-2">{winner.anonymousCode}</td>
                         <td className="px-4 py-2">{new Date(winner.pickedAt).toLocaleString()}</td>
                       </tr>
                     ))}
-                    {winners.length === 0 && (
+                    {winners?.length === 0 && (
                       <tr>
                         <td colSpan={3} className="px-4 py-2 text-gray-500 text-center">
                           No winners yet
