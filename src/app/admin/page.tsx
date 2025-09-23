@@ -1,11 +1,12 @@
 'use client';
 
+import { Giveaway, Winner } from '@/libs/type';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
 
 export default function AdminPage() {
-  const [giveaways, setGiveaways] = useState<any[]>([]);
-  const [winners, setWinners] = useState<any[]>([]);
+  const [giveaways, setGiveaways] = useState<Giveaway[]>([]);
+  const [winners, setWinners] = useState<Winner[]>([]);
   const [showForm, setShowForm] = useState(false);
   const [formData, setFormData] = useState({
     title: '',

@@ -1,4 +1,5 @@
 import db from '@/libs/db';
+import { Entry, Winner } from '@/libs/type';
 import { NextRequest, NextResponse } from 'next/server';
 
 export async function POST(
@@ -10,7 +11,8 @@ export async function POST(
 
     // Check if winner already exists for this giveaway
     const existingWinnerStmt = db.prepare('SELECT * FROM winners WHERE giveawayId = ?');
-    const existingWinner = existingWinnerStmt.get(giveawayId);
+    const existingWinner = existingWinnerStmt.get(giveawayId) as Winner | undefined;
+
 
     if (existingWinner) {
       return NextResponse.json({
@@ -21,7 +23,7 @@ export async function POST(
 
     // Get all entries for this giveaway
     const entriesStmt = db.prepare('SELECT * FROM entries WHERE giveawayId = ?');
-    const entries = entriesStmt.all(giveawayId) as any[];
+    const entries = entriesStmt.all(giveawayId) as Entry[];
 
     if (entries.length === 0) {
       return NextResponse.json({ error: 'No entries found for this giveaway' }, { status: 400 });

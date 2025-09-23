@@ -18,6 +18,7 @@ export interface Entry {
 export interface Winner {
   id: string;
   giveawayId: string;
+    giveawayTitle: string; 
   entryId: string;
   anonymousCode: string;
   pickedAt: Date;
