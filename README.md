@@ -35,3 +35,21 @@ Missing items (if more time were available)
 
 Time spent (honesty helps)
 9 hrs
+
+
+Web Routes
+
+| Route         | Description                                       |
+| ------------- | ------------------------------------------------- |
+| `/`           | Public homepage (can list active giveaways, etc.) |
+| `/admin`      | Admin dashboard to manage giveaways               |
+
+
+API Routes
+| Method   | Endpoint                      | Description                                                                 |
+| -------- | ----------------------------- | --------------------------------------------------------------------------- |
+| **GET**  | `/api/giveaways`              | Fetch all giveaways
+| **POST** | `/api/giveaways`              | Create a new giveaway                                                       |
+| **POST** | `/api/entries`                | Add a participant entry to a giveaway                                       |
+| **POST** | `/api/giveaways/[id]/winner`  | Pick a random winner for a giveaway 
+| **GET**  | `/api/winners`                | Fetch the winner for a giveaway                                             |

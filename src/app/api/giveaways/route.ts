@@ -1,5 +1,4 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-// app/api/giveaways/route.ts
 import db from '@/libs/db';
 import { Giveaway } from '@/libs/type';
 import { NextRequest, NextResponse } from 'next/server';

@@ -5,7 +5,7 @@ import { NextRequest, NextResponse } from 'next/server';
 
 export async function POST(
   request: NextRequest,
-  { params }: { params: Promise<{ id: string }> } // params is a Promise
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     // Await the params to get the actual values

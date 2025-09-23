@@ -1,4 +1,3 @@
-// app/enter/page.tsx
 'use client';
 
 import { Giveaway } from '@/libs/type';
