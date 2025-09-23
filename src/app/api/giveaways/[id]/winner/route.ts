@@ -1,45 +1,70 @@
-// app/api/giveaways/[id]/winner/route.ts
 import db from '@/libs/db';
-import { Entry } from '@/libs/type';
 import { NextRequest, NextResponse } from 'next/server';
 
 export async function POST(
-    request: NextRequest,
-    { params }: { params: { id: string } }
+  request: NextRequest,
+  { params }: { params: { id: string } }
 ) {
-    try {
-        const giveawayId = params.id;
+  try {
+    const giveawayId = params.id;
 
-        // Get all entries for this giveaway
-        const entriesStmt = db.prepare('SELECT * FROM entries WHERE giveawayId = ?');
-        const entries = entriesStmt.all(giveawayId) as Entry[];
+    // Check if winner already exists for this giveaway
+    const existingWinnerStmt = db.prepare('SELECT * FROM winners WHERE giveawayId = ?');
+    const existingWinner = existingWinnerStmt.get(giveawayId);
 
-        if (entries.length === 0) {
-            return NextResponse.json({ error: 'No entries found' }, { status: 400 });
-        }
+    if (existingWinner) {
+      return NextResponse.json({
+        error: 'Winner already picked for this giveaway',
+        winnerCode: existingWinner.anonymousCode
+      }, { status: 400 });
+    }
 
-        // Pick random winner
-        const randomIndex = Math.floor(Math.random() * entries.length);
-        const winnerEntry = entries[randomIndex];
+    // Get all entries for this giveaway
+    const entriesStmt = db.prepare('SELECT * FROM entries WHERE giveawayId = ?');
+    const entries = entriesStmt.all(giveawayId) as any[];
 
-        // Create winner record
-        const winner = {
-            id: crypto.randomUUID(),
-            giveawayId,
-            entryId: winnerEntry.id,
-            anonymousCode: winnerEntry.anonymousCode,
-            pickedAt: new Date()
-        };
+    if (entries.length === 0) {
+      return NextResponse.json({ error: 'No entries found for this giveaway' }, { status: 400 });
+    }
 
-        const stmt = db.prepare(`
+    // Verify giveaway exists and is active
+    const giveawayStmt = db.prepare('SELECT * FROM giveaways WHERE id = ? AND isActive = TRUE');
+    const giveaway = giveawayStmt.get(giveawayId);
+
+    if (!giveaway) {
+      return NextResponse.json({ error: 'Giveaway not found or already completed' }, { status: 404 });
+    }
+
+    // Pick random winner
+    const randomIndex = Math.floor(Math.random() * entries.length);
+    const winnerEntry = entries[randomIndex];
+
+    // Create winner record
+    const winner = {
+      id: crypto.randomUUID(),
+      giveawayId,
+      entryId: winnerEntry.id,
+      anonymousCode: winnerEntry.anonymousCode,
+      pickedAt: new Date()
+    };
+
+    const stmt = db.prepare(`
       INSERT INTO winners (id, giveawayId, entryId, anonymousCode, pickedAt)
       VALUES (?, ?, ?, ?, ?)
     `);
 
-        stmt.run(winner.id, winner.giveawayId, winner.entryId, winner.anonymousCode, winner.pickedAt.toISOString());
+    stmt.run(winner.id, winner.giveawayId, winner.entryId, winner.anonymousCode, winner.pickedAt.toISOString());
 
-        return NextResponse.json({ winnerCode: winner.anonymousCode });
-    } catch (error) {
-        return NextResponse.json({ error: 'Failed to pick winner' }, { status: 500 });
-    }
+    // Deactivate the giveaway
+    const deactivateStmt = db.prepare('UPDATE giveaways SET isActive = FALSE WHERE id = ?');
+    deactivateStmt.run(giveawayId);
+
+    return NextResponse.json({
+      winnerCode: winner.anonymousCode,
+      message: 'Winner picked successfully and giveaway completed'
+    });
+  } catch (error) {
+    console.error('Error picking winner:', error);
+    return NextResponse.json({ error: 'Failed to pick winner' }, { status: 500 });
+  }
 }

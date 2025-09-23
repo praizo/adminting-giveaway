@@ -1,5 +1,4 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-// app/api/entries/route.ts
 import { NextRequest, NextResponse } from 'next/server';
 import db from '@/libs/db';
 
